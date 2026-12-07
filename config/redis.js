@@ -1,7 +1,7 @@
 import { createClient } from "redis";
 
 const redisClient = createClient({
-  url: process.env.REDIS_URL||redis://default:v76BbI88W9KIye2lanDNS8xaWhO2lfhh@redis-18261.crce179.ap-south-1-1.ec2.cloud.redislabs.com:18261,
+  url: process.env.REDIS_URL||redis-cli --tls -u redis://default:gQAAAAAAAsGtAAIgcDE4NDJiZTMzMzczMDY0MWU4YWViMWIxNDE5Y2E1MjQxNw@trusted-bunny-180653.upstash.io:6379,
 });
 
 redisClient.on("connect", () => {

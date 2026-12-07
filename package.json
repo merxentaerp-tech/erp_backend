@@ -21,6 +21,7 @@
     "exceljs": "^4.4.0",
     "express": "^5.2.1",
     "helmet": "^8.1.0",
+    "ioredis": "^6.1.1",
     "joi": "^18.1.2",
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.10.1",
@@ -30,11 +31,11 @@
     "pg": "^8.20.0",
     "pg-hstore": "^2.3.4",
     "qrcode": "^1.5.4",
+    "redis": "^5.x.x",
     "sequelize": "^6.37.8",
     "socket.io": "^4.8.3",
-     "streamifier": "^0.1.1",
+    "streamifier": "^0.1.1",
     "uuid": "^13.0.0",
-    "xlsx": "^0.18.5",
-    "redis": "^5.x.x"
+    "xlsx": "^0.18.5"
   }
 }

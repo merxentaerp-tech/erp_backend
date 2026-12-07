@@ -1,21 +1,20 @@
-import { createClient } from "redis";
 
-const redisClient = createClient({
-  url: process.env.REDIS_URL||redis-cli --tls -u redis://default:gQAAAAAAAsGtAAIgcDE4NDJiZTMzMzczMDY0MWU4YWViMWIxNDE5Y2E1MjQxNw@trusted-bunny-180653.upstash.io:6379,
+import Redis from "ioredis";
+
+const redis = new Redis(process.env.REDIS_URL, {
+  maxRetriesPerRequest: null,
+  enableReadyCheck: true,
+  retryStrategy(times) {
+    return Math.min(times * 1000, 10000);
+  },
 });
 
-redisClient.on("connect", () => {
-  console.log("✅ Redis Connected");
+redis.on("connect", () => {
+  console.log("Redis connected successfully");
 });
 
-redisClient.on("ready", () => {
-  console.log("🚀 Redis Ready");
+redis.on("error", (err) => {
+  console.error("Redis connection error:", err.message);
 });
 
-redisClient.on("error", (err) => {
-  console.error("❌ Redis Error:", err);
-});
-
-await redisClient.connect();
-
-export default redisClient;
+export default redis;
